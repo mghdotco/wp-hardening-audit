@@ -1,5 +1,6 @@
 /vendor/
 *.log
+!examples/**/debug.log
 .DS_Store
 .env
 .env.*
