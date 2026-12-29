@@ -1,0 +1,13 @@
+Options -Indexes
+
+<Files wp-config.php>
+  Require all denied
+</Files>
+
+<Files xmlrpc.php>
+  Require all denied
+</Files>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>

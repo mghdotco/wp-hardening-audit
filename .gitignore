@@ -1,0 +1,8 @@
+/vendor/
+*.log
+.DS_Store
+.env
+.env.*
+report*.json
+report*.md
+report*.sarif

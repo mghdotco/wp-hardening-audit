@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php-version: ["8.1", "8.2", "8.3"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP ${{ matrix.php-version }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          coverage: none
+
+      - name: Lint PHP syntax
+        run: |
+          find src tests bin -type f \( -name '*.php' -o -name 'wp-hardening-audit' \) -print0 | xargs -0 -n1 php -l
+
+      - name: Run test suite
+        run: php tests/TestRunner.php
+
+      - name: Smoke-test CLI demo and formats
+        run: |
+          php bin/wp-hardening-audit demo --format text
+          php bin/wp-hardening-audit demo --format sarif > /tmp/wp.sarif
+          php bin/wp-hardening-audit demo --format markdown > /tmp/wp.md
+          test -s /tmp/wp.sarif && test -s /tmp/wp.md

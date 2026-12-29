@@ -1,0 +1,16 @@
+name: Bug report
+description: Report a false positive, parser issue, or CLI bug.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: Minimal WordPress PHP/config snippet
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual output
+    validations:
+      required: true

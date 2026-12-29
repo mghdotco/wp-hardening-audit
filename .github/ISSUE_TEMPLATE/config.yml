@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Policy
+    url: https://github.com/mghdotco/wp-hardening-audit/blob/main/SECURITY.md
+    about: Report security issues privately.
+  - name: MGH.CO Website
+    url: https://mghdotco.ir
+    about: Official maintainer site.

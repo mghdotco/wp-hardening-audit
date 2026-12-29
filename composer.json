@@ -1,0 +1,42 @@
+{
+    "name": "mghdotco/wp-hardening-audit",
+    "description": "Zero-dependency PHP 8.1+ static security, wp-config, and performance hardening auditor for WordPress sites, themes, and plugins.",
+    "type": "project",
+    "license": "MIT",
+    "homepage": "https://mghdotco.ir",
+    "authors": [
+        {
+            "name": "MGH.CO",
+            "homepage": "https://mghdotco.ir"
+        }
+    ],
+    "keywords": [
+        "wordpress",
+        "security",
+        "hardening",
+        "static-analysis",
+        "php",
+        "linter",
+        "sarif",
+        "wp-config"
+    ],
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Mgh\\WpHardening\\": "src/"
+        }
+    },
+    "bin": [
+        "bin/wp-hardening-audit"
+    ],
+    "scripts": {
+        "test": "php tests/TestRunner.php",
+        "demo": "php bin/wp-hardening-audit demo"
+    },
+    "support": {
+        "issues": "https://github.com/mghdotco/wp-hardening-audit/issues",
+        "source": "https://github.com/mghdotco/wp-hardening-audit"
+    }
+}

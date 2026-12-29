@@ -1,0 +1,10 @@
+name: New hardening rule proposal
+description: Suggest a new WordPress security, config, or performance rule.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: rule
+    attributes:
+      label: Proposed rule ID, rationale, and fix
+    validations:
+      required: true
